@@ -16,11 +16,11 @@ initializeDB()
 .catch((err) => console.error("Database initialization failed:", err));
 
 app.use(helmet());
-app.use(morgan("common"));
+app.use(morgan("dev"));
 app.use(express.json());
 app.use(cors());
 
-app.use("api/products", productRoutes);
+app.use("/api/products", productRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
