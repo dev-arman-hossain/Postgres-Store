@@ -1,4 +1,4 @@
-import arcjet, { shield, detectBot, tokenBucket } from "@arcjet/node";
+import arcjet, { shield, detectBot, tokenBucket, slidingWindow } from "@arcjet/node";
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -6,12 +6,16 @@ const aj = arcjet({
   key: process.env.ARCJET_KEY,
   characteristics: ["ip.src"],
   rules: [
-    shield({ mode: "LIVE" }),
+    shield({ mode: "LIVE" }), 
     detectBot({
       mode: "LIVE",
-      allow: ["CATEGORY:SEARCH_ENGINE"],
+      allow: ["CATEGORY:SEARCH_ENGINE"], 
     }),
-
+    slidingWindow({
+      mode: "LIVE",
+      interval: 60,
+      max: 20,
+    }),
     tokenBucket({
       mode: "LIVE",
       refillRate: 5,

@@ -19,7 +19,7 @@ app.use(helmet());
 app.use(morgan("dev"));
 app.use(express.json());
 app.use(cors());
-app.use(arcjectMiddleware())
+app.use(arcjectMiddleware)
 
 app.use("/api/products", productRoutes);
 

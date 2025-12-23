@@ -1,4 +1,4 @@
-import aj from "../lib/arcjet";
+import aj from "../lib/arcjet.js";
 
 const arcjectMiddleware = async (req, res, next) => {
   try {
